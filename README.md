@@ -52,10 +52,10 @@ Once Antigravity returns your workspaces and shipments, you're connected. You ca
 
 ## What you can do
 
-- **Workspaces & identity:** Inspect your Chain account and list accessible workspaces.
-- **Shipments & tracking:** Search shipments, inspect stop details, view live tracking, and check tracking links.
-- **Bookings & carriers:** Search bookings, inspect booking details, and look up carriers.
-- **Workspace administration:** Review and update general workspace settings, locations and geofences, driver verification settings, notification shifts and email alerts, workspace messaging phone numbers, API keys, members, and read-only integration configurations.
+- **Find & check loads:** Search shipments by status, customer, carrier, lane, equipment, appointment date, or PO/BOL; see loads running late today or delivering tomorrow; inspect stops, ETAs, last known location, tracking links, and shipment chat.
+- **Bookings & carriers:** View load posts and carrier offers, and look up carriers by name, MC, or DOT number.
+- **Reports:** Pull tracking, POD, and booking reports filtered by date, carrier, or rep, along with the underlying loads.
+- **Workspace settings:** Read and manage Autopilot rules, booking agent settings, notifications and email alerts, tracking geofences, driver verification, members and invitations, API keys, locations, carrier hub access, and read-only integration configurations.
 
 ## Troubleshooting
 
@@ -69,7 +69,7 @@ Copy the authorization code shown in the browser, paste it into the authenticati
 
 ### The connection stopped working
 
-Reconnect or refresh the `chain` MCP server in Antigravity and complete sign-in again if your Chain session was revoked or expired. For support, contact [dev-support@chaineapp.com](mailto:dev-support@chaineapp.com).
+Reconnect or refresh the `chain` MCP server in Antigravity and complete sign-in again if your Chain session was revoked or expired. For support, visit [help.trychain.com](https://help.trychain.com) or email [support@trychain.com](mailto:support@trychain.com).
 
 ## Development
 
