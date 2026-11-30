@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "chain",
+  "displayName": "Chain",
+  "version": "1.0.0",
+  "description": "Connect Antigravity to your Chain logistics workspace. Search shipments, check live tracking, look up bookings and carriers, and manage workspace settings.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "List my Chain workspaces and show today's active shipments.",
+    "Check live tracking status for my in-transit shipments in Chain.",
+    "Search recent bookings and carriers in my Chain workspace."
+  ],
+  "author": {
+    "name": "Chain",
+    "email": "dev-support@chaineapp.com",
+    "url": "https://www.trychain.com"
+  },
+  "homepage": "https://www.trychain.com",
+  "repository": "https://github.com/chaineapp/antigravity-plugin",
+  "license": "MIT",
+  "keywords": [
+    "chain",
+    "logistics",
+    "freight",
+    "shipments",
+    "tracking",
+    "supply-chain",
+    "carriers",
+    "bookings"
+  ]
+}
