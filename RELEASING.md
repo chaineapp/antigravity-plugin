@@ -1,43 +1,50 @@
-# Developing and releasing the Chain Antigravity plugin
+# Developing and releasing the Chain plugin
 
 ## Package contents
 
-- `plugin.json`: Plugin identity and Antigravity Marketplace metadata (`https://antigravity.google/schemas/v1/plugin.json`).
-- `mcp_config.json`: Hosted Chain MCP server connection (`https://mcp.chaineapp.com/mcp`, Streamable HTTP + OAuth 2.1 with PKCE and Dynamic Client Registration).
+This repository ships manifests for both **Google Antigravity** and **Cursor** pointing to Chain's hosted remote MCP server (`https://mcp.chaineapp.com/mcp`, Streamable HTTP + OAuth 2.1 with PKCE and Dynamic Client Registration):
+
+- `.antigravity-plugin/plugin.json`: Antigravity Marketplace metadata (`https://antigravity.google/schemas/v1/plugin.json`).
+- `mcp_config.json`: Antigravity MCP server connection.
+- `.cursor-plugin/plugin.json`: Cursor Marketplace metadata and MCP server connection.
+- `mcp.json`: Cursor / Agent Plugins standard MCP server definition.
 - `assets/logo.svg`: 1:1 square Chain icon with ~10% transparent padding, legible on both Light and Dark themes.
-- `README.md`: Pre-install overview rendered on the Antigravity Marketplace detail page.
+- `README.md`: Pre-install overview rendered on Marketplace detail pages.
 
-The MCP server implementation (`packages/starport-mcp` in `chaineapp/chain`) and user credentials are not part of this package.
+The hosted Chain MCP server implementation and user credentials are not part of this package.
 
-## Local validation and installation
+## Local installation
+
+### Google Antigravity
 
 With the Antigravity CLI (`agy`):
 
 ```bash
-agy plugin validate --strict .
+agy plugin validate .
 agy plugin install .
 agy plugin list
 ```
 
-Without the CLI (Antigravity App direct local discovery):
+Without the CLI:
 
 ```bash
 mkdir -p ~/.gemini/config/plugins/chain
-cp -R plugin.json mcp_config.json README.md assets ~/.gemini/config/plugins/chain/
+cp -R .antigravity-plugin mcp_config.json README.md RELEASING.md assets ~/.gemini/config/plugins/chain/
 ```
 
-Antigravity discovers plugins under `~/.gemini/config/plugins/` automatically without a restart.
+### Cursor
+
+Copy the plugin into `~/.cursor/plugins/local/chain` (Cursor skips symlinks pointing outside `~/.cursor/plugins/local`) and run **Developer: Reload Window**:
+
+```bash
+mkdir -p ~/.cursor/plugins/local/chain
+cp -R .cursor-plugin mcp.json assets README.md ~/.cursor/plugins/local/chain/
+```
 
 ## Pre-publish verification checklist
 
-Before submitting or releasing a new version:
-
-1. Run `agy plugin validate --strict .` and confirm **0 errors and 0 warnings**.
-2. Confirm the **Chain** card, `assets/logo.svg`, display name, and all three starter prompts render cleanly on both Light and Dark themes in Antigravity.
-3. Complete a fresh Chain OAuth sign-in from **Customizations → Installed → Chain** and verify that `chain_chain` connects and exposes `chaine_*` tools.
-4. Run a smoke test in chat:
-   - Call `chaine_whoami` and verify it returns your Chain account.
-   - Call `chaine_list_workspaces` and verify it matches your workspaces in `app.trychain.com`.
-   - Search shipments or check tracking on a known shipment.
-5. Verify a write action asks for approval before executing.
-6. Confirm the repository is public on GitHub and submit via the [Antigravity Marketplace partner intake form](https://forms.gle/2EX5RFYPoJe1UgxR9). Increment `version` in `plugin.json` for subsequent releases.
+1. Confirm `.antigravity-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `mcp_config.json`, and `mcp.json` are valid JSON with relative asset paths.
+2. Confirm the **Chain** card and `assets/logo.svg` render cleanly on both Light and Dark themes.
+3. Complete a fresh Chain OAuth sign-in and verify `chaine_whoami`, `chaine_list_workspaces`, and a shipment/tracking read succeed.
+4. Verify destructive write tools prompt for approval before executing.
+5. Increment `version` in both `.antigravity-plugin/plugin.json` and `.cursor-plugin/plugin.json` for subsequent releases.

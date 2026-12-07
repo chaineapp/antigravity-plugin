@@ -4,51 +4,45 @@
   </a>
 </p>
 <h1 align="center">
-  Chain for Antigravity
+  Chain Plugin for Antigravity &amp; Cursor
 </h1>
 <h3 align="center">
-  Bring your Chain freight &amp; logistics workspace into Antigravity
+  Bring your Chain freight &amp; logistics workspace into Antigravity and Cursor
 </h3>
 <p align="center">
   Search shipments, check live tracking, look up bookings and carriers,<br/>
-  and manage workspace settings directly from Antigravity.
+  pull reports, and manage workspace settings via Chain's hosted MCP server.
 </p>
 
 ## Overview
 
-The Chain plugin connects Antigravity to your Chain workspace using Chain's hosted remote MCP server (`https://mcp.chaineapp.com/mcp`). Sign in once with your Chain account (email or phone + one-time code)—no API key or local server is required.
+[Chain](https://www.trychain.com) is a freight visibility and automation platform for freight brokers. This multi-tool plugin connects **Google Antigravity** and **Cursor** to your Chain workspace through Chain's hosted remote MCP server (`https://mcp.chaineapp.com/mcp`).
 
-Calls run as your Chain user with the exact same workspace permissions as the Chain web app. Read operations run freely, and write or destructive actions ask for your approval before executing.
+Sign in once with your normal Chain account (email or phone + one-time code)—no API key or local server is required. Calls run as your Chain user with the exact same workspace permissions as the Chain web app, and destructive write actions ask for your approval before running.
 
 ## Quick start
 
-### 1. Install from the Marketplace
+### Google Antigravity
 
-Open **Customizations → Marketplace** in Antigravity, find **Chain**, and click **Add**.
-
-### 2. Connect your Chain account
-
-**Installing the plugin is the first step. Sign in to Chain before using Chain tools.**
-
-1. Open **Customizations → Installed** in Antigravity and select **Chain**.
-2. Click **Authenticate** next to the `chain` MCP server.
+1. Open **Customizations → Marketplace** in Antigravity, find **Chain**, and click **Add**.
+2. Open **Customizations → Installed → Chain** and click **Authenticate** next to the `chain` MCP server.
 3. Sign in to Chain in your browser with your email or phone and one-time code, then approve access.
 4. If Antigravity prompts for the authorization code from your browser, paste it into the authentication field in settings and click **Submit**.
 
-Antigravity reconnects automatically after sign-in and silently refreshes your session. You can revoke access anytime from your Chain sessions list.
+### Cursor
 
-### 3. Try it out
+1. Open **Customize** in Cursor's sidebar (or browse [cursor.com/marketplace](https://cursor.com/marketplace)), find **Chain**, and click **Install**.
+2. Open **Settings → Tools & MCP** (or **Customize → MCP**), click **Connect** on `chain`, and finish the browser OAuth sign-in.
 
-Ask Antigravity:
+## Try it out
 
-> List my Chain workspaces and show today's active shipments.
+Once connected, ask your assistant:
 
-Once Antigravity returns your workspaces and shipments, you're connected. You can also try:
-
-- Check live tracking status for my in-transit shipments in Chain.
-- Search recent bookings and carriers in my Chain workspace.
-- Look up shipment details, stops, and tracking links by load number.
-- Review my workspace notification shifts, email alerts, or location geofences.
+- *"List my Chain workspaces and show today's active shipments."*
+- *"Check live tracking status for my in-transit shipments in Chain."*
+- *"Search recent bookings and look up carriers by MC or DOT number."*
+- *"Pull this week's tracking, POD, and booking report numbers from Chain."*
+- *"Review my workspace's Autopilot rules, notification alerts, or location geofences."*
 
 ## What you can do
 
@@ -61,15 +55,17 @@ Once Antigravity returns your workspaces and shipments, you're connected. You ca
 
 ### Installed, but Chain tools are unavailable
 
-Make sure the **Chain** plugin is enabled under **Customizations → Installed**, then authenticate its `chain` MCP server. Installing the plugin does not sign you in automatically.
-
-### Browser sign-in finished, but Antigravity is still waiting
-
-Copy the authorization code shown in the browser, paste it into the authentication field in Antigravity's plugin settings (not in chat), and click **Submit**.
+Make sure the **Chain** plugin is enabled, then authenticate/connect its `chain` MCP server. Installing the plugin does not sign you in automatically.
 
 ### The connection stopped working
 
-Reconnect or refresh the `chain` MCP server in Antigravity and complete sign-in again if your Chain session was revoked or expired. For support, visit [help.trychain.com](https://help.trychain.com) or email [support@trychain.com](mailto:support@trychain.com).
+Reconnect or refresh the `chain` MCP server and complete sign-in again if your Chain session was revoked or expired.
+
+## Support
+
+- **Documentation & Help Center:** https://help.trychain.com
+- **Privacy Policy:** https://www.trychain.com/privacy
+- **Support Email:** [support@trychain.com](mailto:support@trychain.com)
 
 ## Development
 
