@@ -4,10 +4,10 @@
   </a>
 </p>
 <h1 align="center">
-  Chain Plugin for Antigravity &amp; Cursor
+  Chain MCP Plugin
 </h1>
 <h3 align="center">
-  Bring your Chain freight &amp; logistics workspace into Antigravity and Cursor
+  Bring your Chain freight &amp; logistics workspace into Antigravity, Cursor, Claude Code, and any MCP client
 </h3>
 <p align="center">
   Search shipments, check live tracking, look up bookings and carriers,<br/>
@@ -16,7 +16,7 @@
 
 ## Overview
 
-[Chain](https://www.trychain.com) is a freight visibility and automation platform for freight brokers. This multi-tool plugin connects **Google Antigravity** and **Cursor** to your Chain workspace through Chain's hosted remote MCP server (`https://mcp.chaineapp.com/mcp`).
+[Chain](https://www.trychain.com) is a freight visibility and automation platform for freight brokers. This repository packages Chain's hosted remote MCP server (`https://mcp.chaineapp.com/mcp`) for **Google Antigravity**, **Cursor**, **Claude Code**, and the **Official MCP Registry** (VS Code, GitHub Copilot, Windsurf, JetBrains, and other MCP clients).
 
 Sign in once with your normal Chain account (email or phone + one-time code)—no API key or local server is required. Calls run as your Chain user with the exact same workspace permissions as the Chain web app, and destructive write actions ask for your approval before running.
 
@@ -33,6 +33,31 @@ Sign in once with your normal Chain account (email or phone + one-time code)—n
 
 1. Open **Customize** in Cursor's sidebar (or browse [cursor.com/marketplace](https://cursor.com/marketplace)), find **Chain**, and click **Install**.
 2. Open **Settings → Tools & MCP** (or **Customize → MCP**), click **Connect** on `chain`, and finish the browser OAuth sign-in.
+
+### Claude Code
+
+Add Chain directly from your terminal:
+
+```bash
+claude mcp add --transport http chain https://mcp.chaineapp.com/mcp
+```
+
+Then run `/mcp` in Claude Code and complete the browser OAuth sign-in.
+
+### VS Code, GitHub Copilot, Windsurf & other MCP clients
+
+Search for **Chain** (`io.github.chaineapp/chain`) in your editor's MCP Registry gallery, or configure the remote Streamable HTTP endpoint directly:
+
+```json
+{
+  "mcpServers": {
+    "chain": {
+      "type": "streamable-http",
+      "url": "https://mcp.chaineapp.com/mcp"
+    }
+  }
+}
+```
 
 ## Try it out
 

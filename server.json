@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.chaineapp/chain",
+  "title": "Chain",
+  "description": "Search shipments, live tracking, bookings, carriers, and reports in your Chain logistics workspace.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.trychain.com",
+  "repository": {
+    "url": "https://github.com/chaineapp/antigravity-plugin",
+    "source": "github",
+    "id": "1478449676"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/chaineapp/antigravity-plugin/main/assets/logo.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://raw.githubusercontent.com/chaineapp/antigravity-plugin/main/assets/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.chaineapp.com/mcp"
+    }
+  ]
+}
